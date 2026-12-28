@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4ytErMzydKBPAumk77RL3dWM2aLrGOmb08VOoDIuFNM=' 'sha256-MF+YROpr7bX/kwceaGykxNwVeDw0y9Hs278VvuSvXv8='; style-src 'unsafe-inline'; img-src data:; media-src blob:; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#101e2c">
+<title>リバウンドジャンプ測定</title>
+<style>
+:root{--bg:#0e1823;--panel:#162635;--line:#2a3d4e;--text:#f4f7f9;--muted:#a7b6c3;--green:#72e3ae;--blue:#a5cfff;--orange:#ffc17d;--ink:#10291e}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif}button,input,select{font:inherit}button,select,input{border:1px solid var(--line);border-radius:10px}button{background:#253747;color:var(--text);padding:11px 15px;cursor:pointer;font-weight:700;min-height:45px;touch-action:manipulation}button:disabled{opacity:.38;cursor:default}button:not(:disabled):active{transform:translateY(1px)}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}button.primary{background:var(--green);color:var(--ink);border-color:var(--green)}button.orange{background:var(--orange);color:#412705;border-color:var(--orange)}.ghost{background:transparent}.small{font-size:14px;min-height:38px;padding:7px 12px}.danger{color:#ffb4b4}.muted{color:var(--muted)}header{max-width:1140px;margin:auto;padding:24px 18px 16px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:flex;gap:12px;align-items:center}.emblem{display:grid;place-items:center;width:44px;height:44px;border:1px solid #3e725d;border-radius:13px;background:#193b32;color:var(--green);font-size:17px;font-weight:900}.brand h1{margin:0;font-size:clamp(20px,4.2vw,30px);letter-spacing:-.04em;line-height:1.2}.brand p{margin:4px 0 0;font-size:13px;color:var(--muted);letter-spacing:.05em}.wrap{max-width:1140px;padding:0 18px 32px;margin:auto}.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px;margin-bottom:15px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 13px}h2{font-size:18px;margin:0}h3{font-size:16px;margin:16px 0 8px}p{margin:8px 0}.progressbox{padding:15px 17px;display:flex;align-items:center;gap:18px}.progress-count{font-size:32px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.1}.progress-count strong{color:var(--green)}.progress-count small{font-size:16px;color:var(--muted);font-weight:600}.progress-right{flex:1}.progress-right p{margin:0 0 9px;font-size:14px;font-weight:700}.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}.dots span{height:8px;border-radius:4px;background:#344554}.dots span.complete{background:var(--green)}.dots span.active{background:var(--orange)}.video-area{aspect-ratio:16/9;position:relative;background:#090f16;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:grid;place-items:center}video{height:100%;width:100%;object-fit:contain;display:block;background:#090f16}.placeholder{text-align:center;padding:18px;display:flex;flex-direction:column;align-items:center;gap:6px}.placeholder .symbol{font-size:34px;color:var(--green);line-height:1}.placeholder p{font-size:14px;color:var(--muted);margin:0 0 10px}.placeholder b{font-size:18px}.video-area.has-video .placeholder{display:none}.video-area:not(.has-video) video{display:none}.fileinfo{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:9px 0;font-size:13px;color:var(--muted)}.filename{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.timebar{position:relative;margin:16px 0 7px}.ticks{position:absolute;pointer-events:none;inset:0 0 0;z-index:0}.ticks i{position:absolute;top:3px;bottom:3px;border-left:2px solid var(--orange);opacity:.8}.ticks i.take{border-color:var(--green)}input[type=range]{position:relative;width:100%;height:22px;accent-color:var(--green);margin:0;background:transparent;z-index:1}.time{display:flex;align-items:baseline;justify-content:space-between;font-variant-numeric:tabular-nums}.time strong{font-size:25px;letter-spacing:-.03em}.time span{font-size:13px;color:var(--muted)}.transport{display:grid;grid-template-columns:1fr 1fr 1.4fr 1fr 1fr;gap:6px;margin:12px 0}.transport button{padding:10px 3px;font-size:14px}.settings{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}label{display:block;font-size:14px;color:var(--muted)}select,input[type=number],input[type=text]{height:43px;background:#101e2b;color:var(--text);width:100%;padding:8px 10px;margin-top:4px}select{appearance:none;padding-right:28px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23a7b6c3' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center}.note{font-size:13px;color:var(--muted);line-height:1.5}.mark-panel{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}.next{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;font-weight:700;margin-bottom:8px}.next .tag{color:var(--orange);font-variant-numeric:tabular-nums}.mark{width:100%;font-size:19px;min-height:58px}.subactions{display:flex;gap:8px;margin-top:10px}.subactions button{flex:1}.error{color:#ffaaa8;font-size:14px;min-height:0}.error:empty{display:none}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{border:1px solid var(--line);background:#132130;border-radius:12px;padding:12px;min-width:0}.metric.hero{grid-column:1/-1;background:#17392f;border-color:#356950;padding:17px}.metric .label{font-size:14px;color:var(--muted);font-weight:600}.hero .label{color:#bbead2}.metric .value{font-size:29px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.4;letter-spacing:-.035em}.hero .value{font-size:48px;color:var(--green)}.metric .unit{font-size:15px;color:var(--muted);font-weight:600;margin-left:3px;letter-spacing:0}.hero .unit{color:#b9d9ca}.caption{font-size:13px;color:var(--muted);margin-top:5px}.chart{height:114px;display:flex;align-items:end;gap:5px;border-bottom:1px solid var(--line);margin:16px 0 0;padding:0 2px}.barcol{flex:1;min-width:0;display:flex;align-items:center;justify-content:end;flex-direction:column;gap:4px;height:100%}.barcol b{font-size:11px;white-space:nowrap;color:var(--muted)}.barcol .bar{width:72%;min-height:3px;border-radius:4px 4px 0 0;background:#334758}.barcol.done .bar{background:var(--green)}.barcol.best .bar{background:var(--orange)}.barlabels{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;text-align:center;font-size:12px;color:var(--muted);margin-top:5px}.tablewrap{overflow:auto;margin-top:13px}table{width:100%;border-collapse:collapse;text-align:right;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}th{color:var(--muted);font-weight:600;padding:8px 5px;border-bottom:1px solid var(--line)}td{padding:9px 5px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}td:last-child{font-weight:800;color:var(--green)}tr.best td:last-child{color:var(--orange)}.export{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap}.export button{flex:1}.event-list{max-height:190px;overflow:auto;margin-top:9px}.event-row{display:flex;align-items:center;justify-content:space-between;gap:9px;border-bottom:1px solid var(--line);padding:7px 0;font-size:14px}.event-row span{font-variant-numeric:tabular-nums;color:var(--muted)}.event-row button{min-height:32px;padding:3px 9px;font-size:13px}.event-row .take{color:var(--green)}.event-row .land{color:var(--orange)}details{border-top:1px solid var(--line);margin-top:13px;padding-top:12px}summary{cursor:pointer;font-weight:700;font-size:14px}ol{padding-left:22px;margin:10px 0}li{margin:6px 0}.manual{display:flex;align-items:end;gap:8px}.manual label{flex:1}.manual button{height:43px}.history-row{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}.history-row strong{color:var(--green);font-size:20px}.history-row .hist-buttons{display:flex;gap:5px}.history-row button{min-height:36px;padding:5px 10px;font-size:13px}.footer-note{text-align:center;font-size:13px;color:var(--muted);margin:7px 0}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--green);color:var(--ink);padding:10px 18px;border-radius:10px;z-index:20;font-weight:700;box-shadow:0 3px 20px #0005;max-width:90vw}.hidden,[hidden]{display:none!important}
+@media(max-width:760px){header{padding:18px 12px 13px}.wrap{padding:0 12px 25px}.layout{grid-template-columns:1fr;gap:0}.card{padding:14px;border-radius:14px}.progressbox{padding:13px 14px}.brand p{font-size:12px}.emblem{width:38px;height:38px}.metric.hero .value{font-size:43px}.metric .value{font-size:28px}.section-head .small{padding:6px 9px}.video-area{aspect-ratio:16/10}}@media(max-width:380px){.brand p{display:none}.section-head{flex-wrap:wrap}.metrics{gap:7px}.metric{padding:9px}.transport{gap:4px}.transport button{font-size:13px}.subactions button{font-size:14px}.progressbox{gap:10px}.dots{gap:3px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="emblem" aria-hidden="true">RJ</div><div><h1>リバウンドジャンプ測定</h1><p>RJ INDEX · 10 JUMPS</p></div></div><button id="demo" class="ghost small">サンプル</button></header>
+<main class="wrap">
+<section class="card progressbox" aria-label="測定の進捗"><div class="progress-count"><strong id="count">0</strong><small> / 10回</small></div><div class="progress-right"><p id="progressText">測定を開始しましょう</p><div id="dots" class="dots"></div></div></section>
+<div class="layout"><div>
+<section class="card">
+<div class="section-head"><h2>動画で測定</h2><div style="display:flex;gap:6px;flex-wrap:wrap"><button id="changeVideo" class="small ghost hidden">動画変更</button><button id="closeVideo" class="small ghost hidden">動画を閉じる</button></div></div>
+<input type="file" id="file" accept="video/*" hidden>
+<div id="videoArea" class="video-area">
+<video id="video" playsinline preload="metadata"></video>
+<div class="placeholder"><div class="symbol" aria-hidden="true">▶</div><b>ジャンプ動画を読み込む</b><p>横から、足元がはっきり映る動画</p><button id="choose" class="primary">動画を選択</button></div>
+</div>
+<div class="fileinfo"><span id="filename" class="filename">端末内処理・外部送信なし</span><span id="videoStatus"></span></div>
+<p class="note" style="color:var(--green)">動画・氏名・ファイル名は保存しません。測定数値は保存ボタンを押した場合のみ、このブラウザに記録します。</p>
+<div class="timebar"><div id="ticks" class="ticks"></div><input id="seek" aria-label="動画の再生位置" type="range" min="0" max="0" step="0.001" value="0" disabled></div>
+<div class="time"><strong id="time">0.000 s</strong><span id="duration">/ 0.000 s</span></div>
+<div class="transport"><button data-step="-5" disabled>−5コマ</button><button data-step="-1" disabled>−1コマ</button><button id="play" disabled>▶ 再生</button><button data-step="1" disabled>+1コマ</button><button data-step="5" disabled>+5コマ</button></div>
+<div class="mark-panel">
+<div class="next"><span>次に記録する瞬間</span><span id="tag" class="tag">準備ジャンプの着地</span></div>
+<button id="mark" class="mark orange" disabled>着地を記録</button>
+<div id="instruction" class="note">小さく1回跳んで着地した瞬間を記録。その次の跳躍から10回計測します。</div>
+<div id="msg" class="error" role="alert"></div>
+<div class="subactions"><button id="undo" disabled>直前を取り消す</button><button id="reset" class="ghost danger" disabled>リセット</button></div>
+<details><summary>動画なしで時刻を入力</summary><div class="manual"><label>動画上の時刻（秒）<input id="manualTime" type="number" min="0" step="0.001" inputmode="decimal" placeholder="0.000"></label><button id="manualAdd">記録</button></div><p class="note">同じ順序で、着地・離地の実測時刻を入力できます。</p></details>
+<details id="eventsDetails"><summary>記録した着地・離地 (<span id="eventCount">0</span>/21)</summary><div class="event-list" id="events"></div><p class="note">動画がある場合、時刻ボタンから指定した瞬間に戻ることができます。</p></details>
+</div>
+<div style="border-top:1px solid var(--line);margin-top:14px;padding-top:2px"><div class="settings"><label>動画のフレームレート<select id="fps"><option value="30">30 fps</option><option value="60">60 fps</option><option value="120" selected>120 fps</option><option value="240">240 fps</option><option value="25">25 fps</option><option value="50">50 fps</option></select></label><label>プレビュー再生速度<select id="rate"><option value="0.25">0.25倍</option><option value="0.5" selected>0.5倍</option><option value="1">通常</option></select></label>
+<label>動画の時間補正<select id="slow"><option value="1" selected>通常動画（補正なし）</option><option value="2">2倍スロー動画</option><option value="4">4倍スロー動画</option><option value="8">8倍スロー動画</option></select></label><div class="note" style="align-self:end">書き出し済みスロー動画のみ補正します。</div></div>
+<div class="note">撮影は120fps以上を推奨。コマ送り幅は動画のFPSに合わせて設定してください。途中でスロー速度が変化する動画は使用しないでください。</div>
+</div>
+</section>
+<section class="card"><h2>撮影と測定の手順</h2><ol><li>足元と床がはっきり映るように、横からスマートフォンを固定して撮影します。</li><li>最初に軽く1回跳び、その着地から10回連続で跳びます。</li><li>「着地を記録」「離地を記録」を交互に押します。最後の着地で測定完了です。</li></ol><details><summary>計算式と測定上の注意</summary><p class="note">滞空時間＝離地から次の着地まで。接地時間＝直前の着地から離地まで。<br/>跳躍高(m)＝9.81×滞空時間(s)²÷8<br/>RJ指数(m/s)＝跳躍高(m)÷接地時間(s)。<br/>平均RJは各跳躍の指数の算術平均です。跳躍高は離地時と着地時の重心の高さが同じという仮定による推定値です。ブラウザによるフレーム送りや動画のFPS・スロー変換により誤差が生じます。</p></details></section>
+</div><div>
+<section class="card" id="results">
+<div class="section-head"><h2>測定結果</h2><span class="muted" id="resultState" style="font-size:13px">未測定</span></div>
+<div class="metrics"><div class="metric hero"><div class="label">平均 RJ指数</div><div class="value"><span id="avgRJ">—</span><span class="unit">m/s</span></div><div id="bestRJ" class="caption">最高 RJ指数 —</div></div><div class="metric"><div class="label">平均跳躍高</div><div class="value"><span id="avgH">—</span><span class="unit">cm</span></div></div><div class="metric"><div class="label">平均接地時間</div><div class="value"><span id="avgC">—</span><span class="unit">秒</span></div></div></div>
+<h3>各跳躍のRJ指数</h3><div id="chart" class="chart" aria-label="各跳躍のRJ指数の棒グラフ"></div><div class="barlabels" id="barlabels"></div>
+<div class="tablewrap"><table><thead><tr><th>回</th><th>滞空 (秒)</th><th>接地 (秒)</th><th>高さ (cm)</th><th>RJ (m/s)</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="export"><button id="save" class="primary" disabled>10回分を保存</button><button id="csv" disabled>CSV出力</button></div>
+<p class="note" id="saveNote">10回測定すると記録を保存できます。</p>
+</section>
+<section class="card"><div class="section-head"><h2>測定履歴</h2><button id="clearHistory" class="small ghost danger" disabled>履歴を全削除</button></div><div id="history"></div><p class="note">保存するのは測定日時と数値だけです。CSV出力は任意です。ブラウザのデータ削除で履歴は消えることがあります。</p></section>
+</div></div>
+<p class="footer-note">RJ INDEX · 動画による簡易測定</p>
+</main>
+<div id="toast" class="toast hidden" role="status"></div>
+<script>
+(function(root){
+function calculate(events,slow=1){
+ if(!Number.isFinite(slow)||slow<=0)return [];
+ const out=[];
+ for(let i=0;i<10&&2*i+2<events.length;i++){
+  const contact=(events[2*i+1]-events[2*i])/slow, flight=(events[2*i+2]-events[2*i+1])/slow;
+  if(!(contact>0&&flight>0))break;
+  const height=9.81*flight*flight/8;
+  out.push({n:i+1,contact,flight,height,rj:height/contact});
+ }
+ return out;
+}
+function averages(rows){if(!rows.length)return null;const avg=k=>rows.reduce((s,r)=>s+r[k],0)/rows.length;return {rj:avg('rj'),height:avg('height'),contact:avg('contact'),flight:avg('flight'),best:Math.max(...rows.map(r=>r.rj))}}
+root.RJ={calculate,averages};if(typeof module!=='undefined')module.exports=root.RJ;
+})(typeof window!=='undefined'?window:globalThis);
+
+</script><script>
+'use strict';
+const $=id=>document.getElementById(id),video=$('video'),file=$('file'),seek=$('seek'),fps=$('fps'),slow=$('slow'),rate=$('rate');
+let events=[],hasVideo=false,url=null,demoMode=false,saved=false,loading=false,toastTimer;
+const KEY='rj10_history_v1';
+const fmt=(n,d=3)=>Number(n).toFixed(d);
+const jumpRows=()=>RJ.calculate(events,Number(slow.value));
+const eventName=i=>i===0?'準備ジャンプの着地':i%2===1?((i+1)/2)+'回目の離地':(i/2)+'回目の着地';
+function toast(message){$('toast').textContent=message;$('toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),2500)}
+function error(message=''){$('msg').textContent=message}
+function refreshTime(){
+ const t=Number.isFinite(video.currentTime)?video.currentTime:0;
+ $('time').textContent=fmt(t)+' s';if(hasVideo){seek.value=String(t);$('duration').textContent='/ '+fmt(video.duration)+' s'}
+ $('play').textContent=video.paused?'▶ 再生':'Ⅱ 停止';
+}
+function renderTicks(){const d=video.duration;$('ticks').innerHTML=hasVideo&&d>0?events.map((t,i)=>'<i class="'+(i%2?'take':'')+'" style="left:'+Math.min(100,Math.max(0,100*t/d))+'%"></i>').join(''):''}
+function render(){
+ const rows=jumpRows(),a=RJ.averages(rows),n=rows.length,idx=events.length,complete=idx===21;
+ $('count').textContent=n;$('progressText').textContent=demoMode?'サンプルデータ':complete?'10回の測定が完了しました':idx===0?'測定を開始しましょう':'着地・離地を順番に記録中';
+ $('dots').innerHTML=Array.from({length:10},(_,i)=>'<span class="'+(i<n?'complete':i===n&&idx>0?'active':'')+'"></span>').join('');
+ const land=idx%2===0;
+ $('tag').textContent=complete?'測定完了':eventName(idx);
+ $('tag').style.color=complete||!land?'var(--green)':'var(--orange)';
+ $('mark').textContent=complete?'10回測定完了':land?'着地を記録':'離地を記録';
+ $('mark').className='mark '+(land&&!complete?'orange':'primary');
+ $('mark').disabled=!hasVideo||complete||loading||video.seeking;
+ $('instruction').textContent=complete?'結果を保存、またはCSVで出力できます。':idx===0?'小さく1回跳んで着地した瞬間を記録。その次の跳躍から10回計測します。':land?'足が床に触れた最初の瞬間を指定します。':'足が床から完全に離れた最初の瞬間を指定します。';
+ $('undo').disabled=idx===0;$('reset').disabled=idx===0;$('manualAdd').disabled=complete;
+ $('avgRJ').textContent=a?fmt(a.rj,2):'—';$('avgH').textContent=a?fmt(a.height*100,1):'—';$('avgC').textContent=a?fmt(a.contact,3):'—';$('bestRJ').textContent=a?'最高 RJ指数 '+fmt(a.best,2)+' m/s':'最高 RJ指数 —';
+ $('resultState').textContent=demoMode?'サンプル':complete?'測定完了':n?n+'回 計測済み':'未測定';
+ $('rows').innerHTML=Array.from({length:10},(_,i)=>{const r=rows[i];return '<tr class="'+(r&&a&&r.rj===a.best?'best':'')+'"><td>'+(i+1)+'</td><td>'+(r?fmt(r.flight):'—')+'</td><td>'+(r?fmt(r.contact):'—')+'</td><td>'+(r?fmt(r.height*100,1):'—')+'</td><td>'+(r?fmt(r.rj,2):'—')+'</td></tr>'}).join('');
+ const max=a?Math.max(a.best,0.1):1;
+ $('chart').innerHTML=Array.from({length:10},(_,i)=>{const r=rows[i];return '<div class="barcol '+(r?'done':'')+(r&&r.rj===a.best?' best':'')+'"><b>'+(r?fmt(r.rj,2):'')+'</b><div class="bar" style="height:'+(r?Math.max(3,80*r.rj/max):3)+'px"></div></div>'}).join('');
+ $('barlabels').innerHTML=Array.from({length:10},(_,i)=>'<span>'+(i+1)+'</span>').join('');
+ $('eventCount').textContent=idx;
+ const eventContainer=$('events');eventContainer.replaceChildren();
+ events.forEach((t,i)=>{const row=document.createElement('div');row.className='event-row';const label=document.createElement('b');label.className=i%2?'take':'land';label.textContent=eventName(i);const b=document.createElement('button');b.className='ghost';b.textContent=fmt(t)+' s';b.disabled=!hasVideo;b.onclick=()=>{video.pause();video.currentTime=t};row.append(label,b);eventContainer.append(row)});
+ if(!idx)eventContainer.textContent='まだ記録がありません。';
+ $('save').disabled=!complete||demoMode||saved;$('save').textContent=saved?'保存済み':'10回分を保存';$('csv').disabled=!n;
+ $('saveNote').textContent=demoMode?'サンプルは履歴には保存されません。':saved?'測定履歴に保存しました。':complete?'測定が終わりました。保存して次回と比較できます。':'10回測定すると記録を保存できます。';
+ renderTicks();refreshTime();
+}
+function clearData(){events=[];demoMode=false;saved=false;$('manualTime').value='';error();render()}
+function confirmDiscard(){return !events.length||demoMode||saved||confirm('測定中のデータを消去してよいですか？')}
+function record(t){
+ if(events.length>=21){error('10回分の測定が完了しています。');return}
+ if(!Number.isFinite(t)||t<0){error('0秒以上の時刻を入力してください。');return}
+ if(hasVideo&&t>video.duration+0.001){error('動画の長さを超えています。');return}
+ if(events.length&&t-events.at(-1)<0.00001){error('直前の記録より後の時刻を指定してください。');return}
+ if(demoMode){clearData()}
+ events.push(t);saved=false;error();$('manualTime').value='';render();
+ if(events.length===21){toast('10回の測定が完了しました');}
+}
+function selectVideo(){if(confirmDiscard()){file.value='';file.click()}}
+$('choose').onclick=selectVideo;$('changeVideo').onclick=selectVideo;
+function releaseVideo(){
+ video.pause();hasVideo=false;loading=false;video.removeAttribute('src');video.load();
+ if(url)URL.revokeObjectURL(url);url=null;file.value='';
+ $('videoArea').classList.remove('has-video');$('changeVideo').classList.add('hidden');$('closeVideo').classList.add('hidden');
+ seek.disabled=true;seek.max=0;seek.value=0;$('duration').textContent='/ 0.000 s';
+ document.querySelectorAll('[data-step],#play').forEach(b=>b.disabled=true);
+ $('filename').textContent='端末内処理・外部送信なし';$('videoStatus').textContent='';render();
+}
+$('closeVideo').onclick=()=>{releaseVideo();error();toast('動画を閉じました。測定値はそのままです')};
+window.addEventListener('pagehide',()=>{if(url)releaseVideo()});
+file.onchange=()=>{const f=file.files[0];if(!f)return;releaseVideo();clearData();loading=true;
+ url=URL.createObjectURL(f);file.value='';video.src=url;video.load();
+ $('filename').textContent='選択した動画（端末内）';$('videoStatus').textContent='読み込み中';
+ $('closeVideo').classList.remove('hidden');render()
+};
+video.addEventListener('loadedmetadata',()=>{if(!url)return;if(!Number.isFinite(video.duration)){error('動画の長さを読み取れません。別の動画をお試しください。');return}hasVideo=true;loading=false;video.playbackRate=Number(rate.value);$('videoArea').classList.add('has-video');$('changeVideo').classList.remove('hidden');seek.disabled=false;seek.max=video.duration;document.querySelectorAll('[data-step],#play').forEach(b=>b.disabled=false);$('videoStatus').textContent='準備完了';render()});
+video.addEventListener('error',()=>{if(!url)return;releaseVideo();$('videoArea').classList.remove('has-video');$('videoStatus').textContent='読み込み失敗';seek.disabled=true;document.querySelectorAll('[data-step],#play').forEach(b=>b.disabled=true);error('この動画を再生できません。MP4またはMOV形式の動画をお試しください。');render()});
+['timeupdate','play','pause','ended'].forEach(e=>video.addEventListener(e,refreshTime));
+video.addEventListener('seeking',()=>{$('mark').disabled=true;refreshTime()});video.addEventListener('seeked',()=>{render()});
+seek.oninput=()=>{if(hasVideo){video.pause();video.currentTime=Number(seek.value);refreshTime()}};
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{if(!hasVideo)return;video.pause();const n=Number(b.dataset.step),f=Number(fps.value);let t=(Math.round(video.currentTime*f)+n)/f;video.currentTime=Math.max(0,Math.min(video.duration,t));refreshTime()});
+$('play').onclick=()=>{if(video.paused){video.playbackRate=Number(rate.value);video.play().catch(()=>error('動画の再生を開始できませんでした。'))}else video.pause()};
+rate.onchange=()=>{if(hasVideo)video.playbackRate=Number(rate.value)};
+slow.onchange=()=>{saved=false;render()};fps.onchange=refreshTime;
+$('mark').onclick=()=>{if(!hasVideo||video.seeking)return;video.pause();record(video.currentTime)};
+$('manualAdd').onclick=()=>{const v=$('manualTime').value;record(v===''?NaN:Number(v))};
+$('manualTime').addEventListener('keydown',e=>{if(e.key==='Enter')$('manualAdd').click()});
+$('undo').onclick=()=>{if(events.length){events.pop();saved=false;error();render()}};
+$('reset').onclick=()=>{if(confirmDiscard()){clearData();if(hasVideo){video.pause();video.currentTime=0}}};
+$('demo').onclick=()=>{if(!confirmDiscard())return;clearData();video.pause();releaseVideo();slow.value='1';demoMode=true;events=[0.5];const c=[.152,.148,.161,.157,.163,.167,.171,.169,.178,.182],f=[.45,.47,.48,.46,.45,.44,.45,.43,.42,.41];for(let i=0;i<10;i++){events.push(events.at(-1)+c[i]);events.push(events.at(-1)+f[i])}render();toast('サンプルを表示しています')};
+function getHistory(){try{const data=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(data)?data:[]}catch{return []}}
+function setHistory(h){localStorage.setItem(KEY,JSON.stringify(h.map(({id,date,rows,summary})=>({id,date,rows,summary}))))}
+// Remove the filename retained by earlier versions, without deleting measurement results.
+try{const previous=getHistory();if(previous.some(item=>Object.prototype.hasOwnProperty.call(item,'source')))setHistory(previous)}catch{toast('旧版のファイル名を削除できませんでした。履歴を全削除してください。')}
+$('clearHistory').onclick=()=>{if(confirm('このブラウザの測定履歴をすべて削除しますか？')){try{localStorage.removeItem(KEY);renderHistory();toast('測定履歴を全削除しました')}catch{toast('履歴を削除できませんでした')}}};
+function csv(rows, name){const s=['回,滞空時間(s),接地時間(s),跳躍高(cm),RJ指数(m/s)',...rows.map(r=>[r.n,fmt(r.flight,4),fmt(r.contact,4),fmt(r.height*100,2),fmt(r.rj,4)].join(','))];const a=RJ.averages(rows);if(a)s.push(['平均',fmt(a.flight,4),fmt(a.contact,4),fmt(a.height*100,2),fmt(a.rj,4)].join(','));const u=URL.createObjectURL(new Blob(['\ufeff'+s.join('\r\n')],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=u;link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+$('csv').onclick=()=>csv(jumpRows(),'RJ_'+new Date().toISOString().slice(0,10)+'.csv');
+$('save').onclick=()=>{const rows=jumpRows();if(rows.length!==10||demoMode||saved)return;const now=new Date(),history=getHistory();history.unshift({id:now.getTime(),date:now.toISOString(),rows,summary:RJ.averages(rows)});try{setHistory(history.slice(0,100));saved=true;render();renderHistory();toast('測定履歴に保存しました')}catch{error('保存できませんでした。CSV出力をご利用ください。')}};
+function renderHistory(){const history=getHistory(),container=$('history');container.replaceChildren();$('clearHistory').disabled=!history.length;if(!history.length){const p=document.createElement('p');p.className='note';p.textContent='保存された測定はまだありません。';container.append(p);return}history.forEach(item=>{const row=document.createElement('div');row.className='history-row';const left=document.createElement('div');const date=document.createElement('div');date.textContent=new Date(item.date).toLocaleString('ja-JP',{year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});const rj=document.createElement('strong');rj.textContent=fmt(item.summary.rj,2)+' m/s';const detail=document.createElement('div');detail.className='note';detail.textContent='高さ '+fmt(item.summary.height*100,1)+' cm / 接地 '+fmt(item.summary.contact,3)+' 秒';left.append(date,rj,detail);const controls=document.createElement('div');controls.className='hist-buttons';const exportB=document.createElement('button');exportB.textContent='CSV';exportB.onclick=()=>csv(item.rows,'RJ_'+item.date.slice(0,10)+'.csv');const remove=document.createElement('button');remove.textContent='削除';remove.className='ghost danger';remove.onclick=()=>{if(confirm('この測定履歴を削除しますか？')){try{setHistory(getHistory().filter(x=>x.id!==item.id));renderHistory()}catch{toast('履歴を削除できませんでした')}}};controls.append(exportB,remove);row.append(left,controls);container.append(row)})}
+render();renderHistory();
+
+</script>
+</body></html>
